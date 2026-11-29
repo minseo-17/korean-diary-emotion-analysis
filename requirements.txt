@@ -1,0 +1,20 @@
+# Python 3.11 권장
+
+numpy
+pandas
+matplotlib
+
+torch
+transformers==4.44.2
+sentencepiece
+
+scikit-learn
+joblib
+
+IPython
+ipykernel
+ipywidgets==8.1.9
+
+# SKT 공식 KoBERT tokenizer
+# 별도 설치:
+# python -m pip install "https://github.com/SKTBrain/KoBERT/archive/refs/heads/master.zip#subdirectory=kobert_hf"
