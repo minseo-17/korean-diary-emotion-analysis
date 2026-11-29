@@ -364,23 +364,20 @@ python -m pip install "https://github.com/SKTBrain/KoBERT/archive/refs/heads/mas
 
 ## 12. 학습된 모델 파일
 
-학습된 모델 파일은 용량 문제로 GitHub 저장소에 포함하지 않습니다.
+모델 파일(369MB)은 GitHub 파일 크기 제한 때문에 **Releases**에 올려 두었습니다.
 
-모델 파일은 별도로 제공받아 다음 위치에 배치해야 합니다.
+1. [kobert_kote_nall_e5.pt 다운로드]([https://github.com/minseo-17/korean-diary-emotion-analysis/releases/download/v1.0/kobert_kote_nall_e5.pt](https://github.com/minseo-17/korean-diary-emotion-analysis/releases/download/v1.0/kobert_kote_nall_e5.pt))
+2. 프로젝트의 `models/` 폴더에 넣습니다.
 
 ```text
 models/kobert_kote_nall_e5.pt
 ```
 
-Windows PowerShell에서 모델 파일의 SHA256 해시는 다음 명령으로 확인할 수 있습니다.
+SHA256: `797a806cb599ea002bd2a6dff9259a97718d9dc4366942d3302e5c05dd6b052b`
 
 ```powershell
 Get-FileHash .\models\kobert_kote_nall_e5.pt -Algorithm SHA256
 ```
-
-> README에는 특정 해시값을 고정해서 적지 않았습니다. 최종 제출 시 필요하다면 현재 사용하는 모델 파일의 해시를 직접 확인한 뒤 기록하는 것을 권장합니다.
-
----
 
 ## 13. 실행 방법
 
