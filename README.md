@@ -3,6 +3,7 @@
 한국어 일기에서 여러 감정을 동시에 분석하고, 날짜별 감정 기록을 누적하여 감정 달력과 긍정·부정 변화 그래프로 확인할 수 있는 **KoBERT 기반 다중 감정 분석 시스템**입니다.
 
 기존 감정 분석 모델을 단순히 사용하는 데서 끝나지 않고, KoBERT 다중 라벨 분류 결과에 **감정별 threshold**와 **한국어 문맥 검증형 후처리**를 추가하여 일기 감정 분석에 맞게 개선했습니다.
+또한 대표 감정 판정에 **중립 규칙**을 추가하여, 합성 일기 5,000개 기준 대표 감정 정확도를 **91.5% → 96.5%**(중립 정답률 0% → 95.8%)로 개선했습니다.
 
 ---
 
@@ -17,7 +18,8 @@ notebooks/11_diary_system_user.ipynb
 ### 최종 평가
 
 ```text
-notebooks/12_diary_system_evaluation.ipynb
+notebooks/12_diary_system_evaluation.ipynb        # 30개 데모 일기 평가 (최종 시스템)
+notebooks/13_representative_improvement.ipynb     # 합성 일기 5,000개 평가 · 중립 규칙 채택
 ```
 
 ### 실행 순서
@@ -26,8 +28,9 @@ notebooks/12_diary_system_evaluation.ipynb
 1. Python 3.11 가상환경 생성
 2. requirements.txt 설치
 3. SKT KoBERT tokenizer 설치
-4. models/kobert_kote_nall_e5.pt 배치
+4. models/kobert_kote_nall_e5.pt 배치 (12장의 Releases 링크에서 다운로드)
 5. 11_diary_system_user.ipynb에서 Run All
+6. (평가) 12 → 13 순서로 Run All  ※ 11번을 한 번 실행해야 데모 정답 파일이 생성됨
 ```
 
 > `11_diary_system_user.ipynb`는 같은 `notebooks` 폴더의 `10_diary_system.ipynb` 분석 로직을 사용합니다.  
@@ -56,7 +59,8 @@ notebooks/12_diary_system_evaluation.ipynb
 - 감정 달력 생성
 - 긍정·부정 감정 변화 그래프 생성
 - 사용자가 코드 수정 없이 사용할 수 있는 Jupyter UI
-- 별도 30개 데모 일기를 이용한 대표 감정 판정 확인
+- 대표 감정 판정의 중립 규칙 (`'없음'` 점수 ≥ 0.74 → 중립)
+- 별도 30개 데모 일기 및 합성 일기 5,000개를 이용한 대표 감정 평가
 
 ---
 
@@ -81,6 +85,21 @@ data/raw/
 ├─ val.tsv
 └─ test.tsv
 ```
+
+### 합성 일기 (대표 감정 평가용)
+
+KOTE는 문장 단위 댓글이라 **하루 일기 단위의 대표 감정 정답**이 없습니다. 그래서 목표 대표 감정이 붙은 합성 일기를 만들어 대표 감정 판정을 평가했습니다.
+
+| 파일 | 규모 | 용도 |
+|---|---|---|
+| `data/synthetic_diary_tuning_5000.csv` | 5,000개 | **조정용**: 중립 기준값(0.74) 선택. 사건(첫 문장) 기준으로 dev/test를 나누어 dev 절반만 사용 |
+| `data/synthetic_diary_test_5000.csv` | 5,000개 (행복·기대·슬픔·분노·불안·피로 각 790, 중립 260) | **평가용**: 기준값 조정에 사용하지 않음 |
+
+> 합성 일기는 문장 템플릿을 조합해 만든 데이터이므로, 실제 사용자 일기의 정확도와는 다를 수 있습니다.
+
+### 데모 일기 30개
+
+11번 노트북에 내장된 2026년 9월 일기 30개입니다. 사용자 화면 시연과 소규모 평가(12번)에 사용합니다. (7장 참고)
 
 ---
 
@@ -167,6 +186,17 @@ Sigmoid
 
 대표 감정과 함께 2순위 대표 감정 및 점수 차이를 계산하여 대표 감정의 우세 정도도 확인합니다.
 
+### 4.5 중립 규칙 (13번에서 채택)
+
+기존 방식은 6개 감정 그룹 중 가장 큰 점수를 대표 감정으로 고르기 때문에, 특별한 감정이 없는 평범한 일기도 행복·피로 등으로 판정되었습니다(합성 일기 기준 중립 정답률 0%).
+
+하루 분석이 끝난 뒤 **`'없음'` 점수가 0.74 이상이면 최종 대표 감정을 `중립`으로 보정**합니다.
+
+- 44개 세부 감정 예측과 문장별 분석은 그대로 유지 (KOTE F1 변화 없음)
+- 기준값 0.74는 **조정용 합성 일기의 dev 절반**에서만 선택
+- 11번 사용자 화면에 적용: `USE_NEUTRAL_RULE = True`, `NEUTRAL_THRESHOLD = 0.74`
+- 학습형 판정기(로지스틱 회귀 2-G · 2-A)도 비교했지만, 합성 일기의 템플릿 문장을 외웠을 가능성이 커서 채택하지 않음
+
 ---
 
 ## 5. 핵심 노트북
@@ -178,6 +208,7 @@ Sigmoid
 | `10_diary_system.ipynb` | 최종 NLP 분석 로직, 문맥 검증, 대표 감정, 그래프 및 감정 달력 |
 | `11_diary_system_user.ipynb` | 최종 사용자 실행 인터페이스 |
 | `12_diary_system_evaluation.ipynb` | 30개 데모 일기 대표 감정 판정 평가 |
+| `13_representative_improvement.ipynb` | 대표 감정 판정 개선 실험 (중립 규칙 · 학습형 판정기) + 합성 일기 5,000개 평가 |
 
 일반적인 시연 또는 실제 사용에는 `11_diary_system_user.ipynb`를 실행합니다.
 
@@ -277,7 +308,22 @@ data/sample_diary_11_user.csv
 기대 → 행복 : 1회
 ```
 
-현재 시스템의 가장 큰 한계는 **중립과 약한 긍정 감정의 구분**입니다.
+위 결과는 **중립 규칙을 적용한 최종 시스템** 기준입니다. 데모의 중립 일기 4개는 `'없음'` 점수가 0.66~0.72로 기준값 0.74보다 낮아 여전히 중립으로 판정되지 않았습니다. 기준값은 데모 결과에 맞추어 조정하지 않았습니다.
+
+---
+
+## 8-1. 합성 일기 5,000개 평가 (13번)
+
+`13_representative_improvement.ipynb`에서 평가용 합성 일기 5,000개로 기존 방식과 중립 규칙을 비교했습니다.
+
+| 방법 | 정답 / 전체 | 정확도 | 중립 정답률 |
+|---|---:|---:|---:|
+| 기존 (10) | 4,577 / 5,000 | 91.5% | 0 / 260 = 0% |
+| **중립 규칙 (최종)** | **4,823 / 5,000** | **96.5%** | **249 / 260 = 95.8%** |
+
+- 중립 → 행복 오분류가 크게 줄었습니다.
+- 남은 주요 오분류는 분노 → 슬픔(48건)입니다.
+- 결과 파일: `outputs/evaluation_13_synthetic_*.csv · png`
 
 ---
 
@@ -297,6 +343,7 @@ data/sample_diary_11_user.csv
 | 10 | 최종 분석 로직 + 단순화된 사용자 카드 |
 | 11 | 날짜 지정, 저장, 월간 조회, 데모/실사용 분리 UI |
 | 12 | 30개 데모 일기 소규모 시나리오 평가 |
+| 13 | 대표 감정 판정 개선: 중립 규칙 채택, 합성 일기 5,000개 평가 |
 
 ---
 
@@ -309,10 +356,14 @@ korean-diary-emotion-analysis/
 │  │  ├─ train.tsv
 │  │  ├─ val.tsv
 │  │  └─ test.tsv
-│  └─ sample_diary.csv
+│  ├─ sample_diary.csv
+│  ├─ synthetic_diary_tuning_5000.csv   # 조정용 합성 일기
+│  ├─ synthetic_diary_test_5000.csv     # 평가용 합성 일기
+│  ├─ test_diary_long.txt
+│  └─ test_diary_long2.txt
 │
 ├─ models/
-│  └─ kobert_kote_nall_e5.pt      # GitHub에는 포함하지 않음
+│  └─ kobert_kote_nall_e5.pt      # Releases에서 다운로드 (저장소에는 없음)
 │
 ├─ notebooks/
 │  ├─ 02_kobert_multilabel_train.ipynb
@@ -321,9 +372,10 @@ korean-diary-emotion-analysis/
 │  ├─ ...
 │  ├─ 10_diary_system.ipynb
 │  ├─ 11_diary_system_user.ipynb
-│  └─ 12_diary_system_evaluation.ipynb
+│  ├─ 12_diary_system_evaluation.ipynb
+│  └─ 13_representative_improvement.ipynb
 │
-├─ outputs/
+├─ outputs/                      # 12 · 13번 평가 결과 (csv · png)
 ├─ .gitignore
 ├─ README.md
 └─ requirements.txt
@@ -379,6 +431,8 @@ SHA256: `797a806cb599ea002bd2a6dff9259a97718d9dc4366942d3302e5c05dd6b052b`
 Get-FileHash .\models\kobert_kote_nall_e5.pt -Algorithm SHA256
 ```
 
+---
+
 ## 13. 실행 방법
 
 ### 사용자 시스템
@@ -410,18 +464,28 @@ notebooks/12_diary_system_evaluation.ipynb
 - 주요 오분류 유형
 - 오답 일기 목록
 
+```text
+notebooks/13_representative_improvement.ipynb
+```
+
+을 열고 **Run All**을 실행합니다. (11번을 한 번 먼저 실행해 데모 정답 파일을 만들어 두어야 합니다.)
+
+- 조정용 합성 일기 dev에서 중립 기준값 선택 (0.74)
+- 기존 방식 · 중립 규칙 · 학습형 판정기 비교
+- 평가용 합성 일기 5,000개에 대한 정확도, 감정별 정확도, Confusion Matrix, 오답 목록
+
 ---
 
 ## 14. 현재 한계 및 향후 개선
 
 현재 확인된 주요 한계는 다음과 같습니다.
 
-1. 중립 일기가 행복 계열로 분류되는 경향
-2. 여러 감정이 비슷한 강도로 나타날 때 대표 감정 1개 선택의 어려움
+1. 중립 규칙으로 크게 개선했지만, `'없음'` 점수가 기준값 근처인 평범한 일기는 여전히 다른 감정으로 판정될 수 있음 (데모 중립 일기 4개)
+2. 여러 감정이 비슷한 강도로 나타날 때 대표 감정 1개 선택의 어려움 (예: 분노 ↔ 슬픔)
 3. 규칙 기반 문맥 검증이 모든 한국어 표현을 완전히 처리할 수 없음
-4. 30개 데모 평가는 소규모 시나리오 평가이므로 대규모 독립 평가 데이터가 추가로 필요함
+4. 합성 일기는 템플릿 조합 데이터라 실제 사용자 일기의 정확도와 다를 수 있으며, 실제 일기 평가 데이터가 추가로 필요함
 
-향후에는 중립 판정 기준 개선과 별도의 문맥 평가 데이터셋 확장을 고려할 수 있습니다.
+향후에는 실제 일기 평가 데이터 구축과 문맥 처리의 학습 기반 개선을 고려할 수 있습니다.
 
 ---
 
@@ -453,11 +517,13 @@ KoBERT Multi-label Classification
         ↓
 7개 대표 감정 + 세부 감정 Top5
         ↓
+중립 규칙 ('없음' ≥ 0.74 → 중립)
+        ↓
 날짜별 저장
         ↓
 감정 달력 / 긍정·부정 변화
         ↓
 사용자 인터페이스
         ↓
-30개 데모 시나리오 평가
+30개 데모 평가 (12) · 합성 일기 5,000개 평가 (13)
 ```
