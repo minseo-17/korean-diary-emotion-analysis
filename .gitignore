@@ -1,5 +1,5 @@
 # =========================================================
-# Python / virtual environment
+# Python / virtual environments
 # =========================================================
 .venv/
 venv/
@@ -23,7 +23,7 @@ Thumbs.db
 desktop.ini
 
 # =========================================================
-# 로컬 백업 · 작업용 폴더 (GitHub에 올리지 않음)
+# Local backups / working folders
 # =========================================================
 notebooks/archive/
 outputs/_이전결과/
@@ -31,67 +31,58 @@ outputs/_이전결과/
 _보관/
 
 # =========================================================
-# User/private diary data
+# Private user diary data (do not commit)
 # =========================================================
 data/sample_diary_11_user.csv
-
-# =========================================================
-# 11번 사용자 실행 결과
-# 개인 일기 분석 결과는 GitHub에 올리지 않음
-# =========================================================
 outputs/diary_daily_11_user.csv
 outputs/diary_sentences_11_user.csv
 
 # =========================================================
-# 11번 데모 실행 시 자동 생성되는 파일
-# 노트북 내부 고정 데모 데이터에서 재생성 가능
-# (12·13번은 이 파일을 쓰므로 11번을 먼저 한 번 실행)
+# Regenerable 11 demo data / outputs
+# 11번 노트북의 내장 데모 데이터에서 재생성 가능
+# 12번 평가 실행 시에도 11번 초기화 코드를 통해 다시 생성
 # =========================================================
 data/sample_diary_11_demo_v2.csv
 data/sample_diary_11_demo_targets_v2.csv
-
 outputs/diary_daily_11_demo_2026_09.csv
 outputs/diary_sentences_11_demo_2026_09.csv
 
-# 이전 11번 테스트용 자동 생성 데이터
+# Older demo-generated files
 data/sample_diary_11_auto30.csv
 data/sample_diary_11_auto30_targets.csv
 
 # =========================================================
 # KoBERT calibration / threshold cache
-# 다시 계산 가능한 캐시이므로 커밋하지 않음
 # =========================================================
 outputs/calibration_*.npz
 outputs/class_thresholds_*.csv
 outputs/threshold_compare_*.csv
 
 # =========================================================
-# 10번/11번 실행 중 자동 생성되는 분석 결과
-# 사용자 실행마다 달라질 수 있으므로 제외
+# Regenerable 10 / 11 context outputs
 # =========================================================
 outputs/diary_daily_context_v*.csv
 outputs/diary_sentences_context_v*.csv
-
 outputs/calendar_emotion_context_*.png
 outputs/graph_positive_context_*.png
 outputs/graph_negative_context_*.png
 
 # =========================================================
-# 평가 계산 캐시 (재계산 가능)
-# 최종 평가 CSV/PNG/JSON은 커밋하고, pkl 캐시만 제외
+# Evaluation caches (not final CSV / PNG / JSON results)
+# 12/13 최종 평가 결과는 커밋하고, 재계산 가능한 캐시만 제외
 # =========================================================
 outputs/*.pkl
 
-# 13번에서 생성되는 학습형 보조 판정기
-# 최종 시스템은 방법 1(중립 규칙)을 사용하므로 필수 아님
+# Optional trained representative classifier (not used by final method 1)
 models/representative_v13.joblib
 
 # =========================================================
-# Model files
-# 모델(.pt, 약 369MB)은 GitHub Releases(v1.0)에서 내려받아
-# models/ 폴더에 넣습니다. 저장소에는 올리지 않습니다.
+# Trained model files — distributed separately via GitHub Releases v1.0
+# README 12장에 안내된 kobert_kote_nall_e5.pt는 로컬 models/에 배치
+# Git 저장소에는 모델 가중치 및 압축 백업을 커밋하지 않음
 # =========================================================
 models/*.pt
+models/*.zip
 
 # =========================================================
 # Logs / temporary files
