@@ -366,7 +366,7 @@ python -m pip install "https://github.com/SKTBrain/KoBERT/archive/refs/heads/mas
 
 모델 파일(369MB)은 GitHub 파일 크기 제한 때문에 **Releases**에 올려 두었습니다.
 
-1. [kobert_kote_nall_e5.pt 다운로드]([https://github.com/minseo-17/korean-diary-emotion-analysis/releases/download/v1.0/kobert_kote_nall_e5.pt](https://github.com/minseo-17/korean-diary-emotion-analysis/releases/download/v1.0/kobert_kote_nall_e5.pt))
+1. [kobert_kote_nall_e5.pt 다운로드](https://github.com/minseo-17/korean-diary-emotion-analysis/releases/download/v1.0/kobert_kote_nall_e5.pt)
 2. 프로젝트의 `models/` 폴더에 넣습니다.
 
 ```text
