@@ -1,0 +1,8 @@
+{
+  "chosen": "방법 1: 중립 규칙",
+  "neutral_threshold": 0.74,
+  "dataset_sha256_12": "36bbf3bed7ec",
+  "model_sha256_12": "797a806cb599",
+  "context_rule_version": "09",
+  "split": "event-template (first sentence) per emotion, seed 42"
+}
