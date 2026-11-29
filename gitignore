@@ -1,0 +1,97 @@
+# =========================================================
+# Python / virtual environment
+# =========================================================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# =========================================================
+# Jupyter
+# =========================================================
+.ipynb_checkpoints/
+
+# =========================================================
+# IDE / OS
+# =========================================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================================================
+# User/private diary data
+# =========================================================
+data/sample_diary_11_user.csv
+
+# =========================================================
+# 11번 사용자 실행 결과
+# 개인 일기 분석 결과는 GitHub에 올리지 않음
+# =========================================================
+outputs/diary_daily_11_user.csv
+outputs/diary_sentences_11_user.csv
+
+# =========================================================
+# 11번 데모 실행 시 자동 생성되는 파일
+# 노트북 내부 고정 데모 데이터에서 재생성 가능
+# =========================================================
+data/sample_diary_11_demo_v2.csv
+data/sample_diary_11_demo_targets_v2.csv
+
+outputs/diary_daily_11_demo_2026_09.csv
+outputs/diary_sentences_11_demo_2026_09.csv
+
+# 이전 11번 테스트용 자동 생성 데이터
+data/sample_diary_11_auto30.csv
+data/sample_diary_11_auto30_targets.csv
+
+# =========================================================
+# KoBERT calibration / threshold cache
+# 다시 계산 가능한 캐시이므로 커밋하지 않음
+# =========================================================
+outputs/calibration_*.npz
+outputs/class_thresholds_*.csv
+outputs/threshold_compare_*.csv
+
+# =========================================================
+# 10번/11번 실행 중 자동 생성되는 분석 결과
+# 사용자 실행마다 달라질 수 있으므로 제외
+# =========================================================
+outputs/diary_daily_context_v*.csv
+outputs/diary_sentences_context_v*.csv
+
+outputs/calendar_emotion_context_*.png
+outputs/graph_positive_context_*.png
+outputs/graph_negative_context_*.png
+
+# =========================================================
+# 13번 계산 캐시
+# 최종 평가 CSV/PNG/JSON은 커밋 가능하게 두고,
+# 재계산 가능한 pkl 캐시만 제외
+# =========================================================
+outputs/evaluation_13_features_*.pkl
+outputs/evaluation_13_external_*.pkl
+
+# 13번에서 생성되는 학습형 보조 판정기
+# 현재 최종 시스템은 방법 1(중립 규칙)을 사용하므로 필수 아님
+models/representative_v13.joblib
+
+# =========================================================
+# Model files
+# .pt 파일은 Git LFS로 관리할 예정이므로
+# 여기에서 무시하지 않습니다.
+#
+# 반드시 .gitattributes에서 다음처럼 추적:
+# *.pt filter=lfs diff=lfs merge=lfs -text
+# =========================================================
+
+# =========================================================
+# Logs / temporary files
+# =========================================================
+*.log
+*.tmp
+*.temp
+~$*
