@@ -77,9 +77,9 @@ outputs/*.pkl
 models/representative_v13.joblib
 
 # =========================================================
-# Trained model files — distributed separately via GitHub Releases v1.0
-# README 12장에 안내된 kobert_kote_nall_e5.pt는 로컬 models/에 배치
-# Git 저장소에는 모델 가중치 및 압축 백업을 커밋하지 않음
+# Trained model files — distributed via GitHub Releases v1.0
+# 모델은 README의 "학습된 모델 파일" 절을 참고해
+# 로컬 models/ 폴더에 배치하고 Git 저장소에서는 제외
 # =========================================================
 models/*.pt
 models/*.zip
